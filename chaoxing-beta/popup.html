@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习通全能助手 Beta</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="shared/settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M3 5.5c4.1-.8 7 .2 9 2.5 2-2.3 4.9-3.3 9-2.5v13c-4.1-.8-7 .2-9 2.5-2-2.3-4.9-3.3-9-2.5zM12 8v12"/></symbol>
+    <symbol id="i-space" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20H3zM9 20v-6h6v6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M15 5v14M6 10h6m-6 4h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8m2 2h2m-8 5h8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 4 9 16H3zM12 10v4m0 3v.1"/></symbol>
+  </svg>
+
+  <header class="brand">
+    <div class="brand-icon"><svg aria-hidden="true"><use href="#i-brand"/></svg></div>
+    <div><h1>学习通全能助手 Beta</h1><p>课程与空间设置</p></div>
+    <button class="open-space" id="openSpace" type="button">打开空间 <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </header>
+
+  <main>
+    <div id="settingsResult" class="notice" role="status" hidden></div>
+    <button class="subtle retry" id="retrySettings" type="button" hidden>重新读取</button>
+    <fieldset class="controls" id="settingsControls" disabled>
+      <legend class="sr-only">助手设置</legend>
+      <label class="master">
+        <span><strong>全局开关</strong><span class="master-state" id="masterState">正在读取</span></span>
+        <input id="enabled" class="switch master-switch" type="checkbox" role="switch">
+      </label>
+
+      <section aria-labelledby="modulesHeading">
+        <h2 id="modulesHeading">功能模块</h2>
+        <div class="modules">
+          <label><svg aria-hidden="true"><use href="#i-space"/></svg><span>空间重构</span><input id="modSpace" class="switch" type="checkbox" role="switch"></label>
+          <label><svg aria-hidden="true"><use href="#i-play"/></svg><span>课程播放</span><input id="modBasic" class="switch" type="checkbox" role="switch"></label>
+          <label><svg aria-hidden="true"><use href="#i-shield"/></svg><span>学习守护</span><input id="modGuard" class="switch" type="checkbox" role="switch"></label>
+          <label><svg aria-hidden="true"><use href="#i-panel"/></svg><span>悬浮面板</span><input id="modPanel" class="switch" type="checkbox" role="switch"></label>
+          <label class="quiz-module"><svg aria-hidden="true"><use href="#i-quiz"/></svg><span>智能答题</span><span id="modeSummary" class="mode-summary">谨慎处理</span><input id="modQuiz" class="switch" type="checkbox" role="switch"></label>
+        </div>
+      </section>
+
+      <section class="details-stack" aria-label="模块设置">
+        <details id="secBasic">
+          <summary>播放设置</summary>
+          <div class="details-body">
+            <label class="row">自动下一节<select id="autoNextMode"><option value="taskdone">任务点完成后</option><option value="ended">视频播完后</option><option value="off">关闭</option></select></label>
+            <label class="row">切换等待<select id="nextDelay"><option value="1">1 秒</option><option value="1.5">1.5 秒</option><option value="2.5">2.5 秒</option><option value="5">5 秒</option></select></label>
+            <label class="row">播放速度<select id="speed"><option value="1">1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2.0×</option><option value="4">4.0×</option><option value="8">8.0×</option><option value="16">16.0×</option></select></label>
+            <label class="row">自动播放<input id="autoPlay" class="switch" type="checkbox" role="switch"></label>
+            <label class="row">视频静音<input id="muted" class="switch" type="checkbox" role="switch"></label>
+          </div>
+        </details>
+        <details id="secGuard">
+          <summary>守护设置</summary>
+          <div class="details-body">
+            <label class="row">课程预设<select id="courseMode"><option value="detected">完整守护</option><option value="nodetect">仅自动续播</option></select></label>
+            <label class="row">鼠标活动<input id="mouseSim" class="switch" type="checkbox" role="switch"></label>
+            <label class="row">活动间隔<select id="mouseInterval"><option value="2">2 秒</option><option value="4">4 秒</option><option value="6">6 秒</option><option value="10">10 秒</option></select></label>
+            <label class="row">可见性适配<input id="visibilitySpoof" class="switch" type="checkbox" role="switch"></label>
+            <label class="row">自动续播<input id="autoResume" class="switch" type="checkbox" role="switch"></label>
+            <label class="row">课程提示自动确认<input id="autoConfirm" class="switch" type="checkbox" role="switch"></label>
+          </div>
+        </details>
+        <details id="secQuiz" open>
+          <summary>答题设置</summary>
+          <div class="details-body">
+            <label class="row" for="quizMode">答题强度<select id="quizMode"><option value="cautious">谨慎处理</option><option value="direct">直接提交</option></select></label>
+            <div class="risk" id="directState" hidden>
+              <svg aria-hidden="true"><use href="#i-alert"/></svg><span>直接提交已开启</span>
+              <button id="switchToCautious" type="button">切回谨慎</button>
+            </div>
+            <p class="hint" id="modeHint">答案、选中状态或提交结果不明确时，停在当前页供你检查。</p>
+            <label class="row">弹题自动作答<input id="autoQuiz" class="switch" type="checkbox" role="switch"></label>
+            <label class="row">章节测验自动填写<input id="quizFill" class="switch" type="checkbox" role="switch"></label>
+            <label class="row" id="autoQuizSubmitRow">章节测验自动提交<input id="autoQuizSubmit" class="switch" type="checkbox" role="switch"></label>
+            <details class="sources">
+              <summary>答案来源</summary>
+              <div class="details-body">
+                <label class="row">启用 API AI<input id="aiEnabled" class="switch" type="checkbox" role="switch"></label>
+                <label class="row">提供商<select id="aiProvider"><option value="zhipu">智谱 GLM</option><option value="deepseek">DeepSeek</option></select></label>
+                <label class="row">模型<input id="aiModel" type="text" spellcheck="false" autocomplete="off" maxlength="120"></label>
+                <label class="key-label" for="aiApiKey">API Key <span id="keyState"></span></label>
+                <div class="key-row">
+                  <input id="aiApiKey" type="password" spellcheck="false" autocomplete="new-password" maxlength="1024" placeholder="输入新密钥">
+                  <button class="subtle" id="aiStoreKey" type="button">保存</button>
+                </div>
+                <div class="source-actions">
+                  <button class="subtle" id="aiTest" type="button">测试连接</button>
+                  <button class="subtle" id="aiClearKey" type="button">清除密钥</button>
+                </div>
+                <div id="aiTestResult" class="notice" role="status" hidden></div>
+                <label class="row">豆包网页版<input id="aiWebDoubao" class="switch" type="checkbox" role="switch"></label>
+              </div>
+            </details>
+          </div>
+        </details>
+      </section>
+    </fieldset>
+  </main>
+
+  <dialog id="directConfirmDialog" aria-labelledby="directHeading" aria-describedby="directWarning">
+    <form method="dialog">
+      <div class="dialog-icon"><svg aria-hidden="true"><use href="#i-alert"/></svg></div>
+      <h2 id="directHeading">开启直接提交？</h2>
+      <p id="directWarning">无可靠答案时，助手可能按备选规则提交。答错可能丢分，提交后可能无法撤回。</p>
+      <p>仅处理已开启的课程弹题和章节测验。已有选项时停下供你核对。你可以随时切回谨慎处理。</p>
+      <div id="directError" class="notice" role="status" hidden></div>
+      <div class="dialog-actions">
+        <button id="cancelDirect" class="subtle" value="cancel" autofocus>取消</button>
+        <button id="confirmDirect" class="primary" type="button">确认开启</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { width: 250px; margin: 0; padding: 14px; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #1f2329; }
+    h1 { font-size: 15px; margin: 0 0 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; }
+    .row select { padding: 2px 6px; border: 1px solid #dfe1e5; border-radius: 6px; }
+    .switch { transform: scale(0.9); accent-color: #4f6ef7; }
+    .tip { font-size: 11px; color: #9aa0a6; line-height: 1.6; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🛡️ 学习通挂机守护 Flash</h1>
+  <div class="row"><span>启用守护</span><input type="checkbox" id="enabled" class="switch" /></div>
+  <div class="row"><span>模拟鼠标活动</span><input type="checkbox" id="mouseSim" class="switch" /></div>
+  <div class="row"><span>活动间隔</span>
+    <select id="mouseInterval">
+      <option value="2">2 秒</option>
+      <option value="4">4 秒</option>
+      <option value="6">6 秒</option>
+      <option value="10">10 秒</option>
+    </select>
+  </div>
+  <div class="row"><span>可见性伪装</span><input type="checkbox" id="visibilitySpoof" class="switch" /></div>
+  <div class="row"><span>自动续播</span><input type="checkbox" id="autoResume" class="switch" /></div>
+  <div class="row"><span>弹窗自动确认</span><input type="checkbox" id="autoConfirm" class="switch" /></div>
+  <div class="tip">Flash 版只做鼠标/挂机检测防护：伪装页面可见性、模拟鼠标活动、被检测暂停的视频自动续播、检测弹窗自动点掉。不含提醒、答题、自动切换（那些在完整版里）。改动后请刷新学习通页面。</div>
+  <script src="popup.js"></script>
+</body>
+</html>

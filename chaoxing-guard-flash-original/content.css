@@ -1,0 +1,93 @@
+/* 学习通挂机守护 Flash - 悬浮面板样式（cxf- 前缀，避免与刷课助手 cx- 冲突） */
+#cxfPanel {
+  position: fixed;
+  top: 88px;
+  right: 16px;
+  z-index: 2147483647;
+  width: 236px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  color: #1f2329;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  user-select: none;
+}
+
+#cxfPanel .cxf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #4f6ef7;
+  color: #fff;
+  border-radius: 12px 12px 0 0;
+  cursor: move;
+}
+
+#cxfPanel .cxf-title {
+  font-weight: 700;
+}
+
+#cxfPanel .cxf-min {
+  cursor: pointer;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+#cxfPanel .cxf-toast {
+  background: #eaf7ee;
+  color: #16794c;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #d7eede;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+#cxfPanel .cxf-body {
+  padding: 10px 12px 12px;
+}
+
+#cxfPanel .cxf-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+#cxfPanel .cxf-row input[type="checkbox"] {
+  margin: 0;
+  accent-color: #4f6ef7;
+}
+
+#cxfPanel .cxf-speed {
+  justify-content: space-between;
+}
+
+#cxfPanel .cxf-speed select {
+  border: 1px solid #dfe1e5;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+#cxfPanel .cxf-stat {
+  color: #5a6068;
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+#cxfPanel .cxf-log {
+  background: #f6f7f9;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #6b7280;
+  min-height: 54px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

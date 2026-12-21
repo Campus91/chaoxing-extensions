@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>挂机守护 Flash</title>
+  <style>
+    body { width: 248px; margin: 0; padding: 14px; font: 13px system-ui, sans-serif; color: #1f2329; }
+    h1 { font-size: 15px; margin: 0 0 14px; }
+    .cxf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 29px; }
+    select { max-width: 100px; padding: 2px 4px; }
+    input { accent-color: #3457d5; }
+    #status { color: #4f5968; min-height: 1.5em; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <h1>挂机守护 Flash</h1>
+  <div id="settings"></div>
+  <p id="status" role="status">正在读取设置</p>
+  <script src="shared/settings.js"></script>
+  <script src="panel.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

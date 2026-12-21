@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "学习通挂机守护 Flash",
+  "version": "0.1.0",
+  "description": "学习通(超星)挂机守护 Flash 版：只做鼠标/挂机检测防护——页面可见性伪装、鼠标活动模拟、检测暂停自动续播、检测弹窗自动确认。不含提醒/答题/自动切换。仅供个人辅助使用，请合理合规使用。",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.chaoxing.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "学习通挂机守护 Flash"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chaoxing.com/*"],
+      "js": ["inject/patch-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": ["*://*.chaoxing.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

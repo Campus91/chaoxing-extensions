@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "106",
+  "name": "学习通挂机守护 Flash",
+  "version": "0.2.0",
+  "description": "学习通视频播放辅助。支持可见性与焦点、鼠标活动、续播与播放提示确认。",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "学习通挂机守护 Flash"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.chaoxing.com/ananas/modules/video/index*"
+      ],
+      "js": [
+        "inject/patch-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.chaoxing.com/mycourse/studentstudy*",
+        "*://*.chaoxing.com/mooc-ans/mycourse/studentstudy*",
+        "*://*.chaoxing.com/ananas/modules/video/index*"
+      ],
+      "js": [
+        "shared/settings.js",
+        "features.js",
+        "panel.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
