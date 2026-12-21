@@ -1,6 +1,6 @@
 # 学习通挂机守护 Flash
 
-Flash 是可独立安装的轻量 Manifest V3 扩展。它在已适配的课程视频页提供可见性与焦点处理、鼠标活动、自动续播和播放提示确认。Flash 与 Suite 请选择一个启用。
+Flash 是可独立安装的轻量 Manifest V3 扩展。它在已适配的课程视频页提供可见性与焦点处理、鼠标活动、自动续播和播放提示确认。Flash 和 Beta（原 Suite）请选择一个启用。
 
 ## 安装与使用
 
@@ -24,4 +24,4 @@ Flash 是可独立安装的轻量 Manifest V3 扩展。它在已适配的课程�
 
 在源码目录运行 `node --test tests/core.test.js`。已安装 Python Playwright 时可运行 `python tests/browser.py --channel msedge` 或 `python tests/browser.py --channel chrome`。测试使用独立浏览器配置和本地拦截页面。
 
-运行 `python tests/package.py` 生成候选 ZIP 和 SHA-256。打包只读取清单会用到的发布文件和 README，原 v0.1.0 分发包单独保留。源码目录另附《实施与验证记录》。
+运行 `python tests/package.py` 生成候选 ZIP 和 SHA-256。打包只读取清单会用到的发布文件和 README，原 v0.1.0 分发包单独保留。
